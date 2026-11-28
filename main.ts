@@ -5,7 +5,13 @@
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 
 const WORD = "draft";
+const OUT_PATH = "/output/entry.txt";
+
+// The gate requires 1–24 UTF-8 characters, not only whitespace.
+if (WORD.length < 1 || WORD.length > 24 || WORD.trim().length === 0) {
+  throw new Error("word fails the gate: must be 1-24 non-blank characters");
+}
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", WORD, "utf8");
-chmodSync("/output/entry.txt", 0o644);
+writeFileSync(OUT_PATH, WORD, "utf8");
+chmodSync(OUT_PATH, 0o644);
